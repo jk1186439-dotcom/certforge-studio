@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>证书工坊 CertForge — 粘贴名单，批量出奖状和结业证书</title><meta name="description" content="粘贴姓名名单，一次生成全班奖状、结业证书、荣誉证书：自动编号、A4横版批量打印、PNG批量打包。纯本地、免登录，名单不上传。">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body><div class="bg" aria-hidden="true"></div>
+<header><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/><path d="m9.5 9 2 2 3.5-4"/></svg></div>
+<div><h1>证书工坊 <span>CertForge</span></h1><p>粘贴名单，全班的奖状和证书一次出完</p></div>
+<button id="themeBtn" class="ghost" aria-label="切换深浅色">◐</button></header>
+<main>
+<section class="card"><h2>预览</h2>
+<div class="certWrap" id="certWrap"></div>
+<div class="row wrap pager"><button id="prevBtn" class="ghost">← 上一张</button><span id="pagerInfo" class="muted"></span><button id="nextBtn" class="ghost">下一张 →</button>
+<button id="pngBtn" class="primary">下载这张 PNG</button><button id="copyNameBtn" class="ghost">复制姓名</button></div>
+<div id="issues" class="issues" role="alert"></div></section>
+
+<section class="card"><h2>1 · 名单（每行一人）</h2>
+<textarea id="namesText" rows="7" placeholder="每行：姓名,课程/项目,奖项（后两列可不填，也可从 Excel 直接粘贴）&#10;王小明,Python 入门班,优秀学员&#10;李小红,Python 入门班&#10;张小刚"></textarea>
+<div class="row wrap"><button id="parseBtn" class="primary">解析名单</button><button id="demoBtn" class="ghost">恢复示例</button>
+<span id="parseMsg" class="muted"></span></div>
+<div id="roster" class="roster"></div>
+<p class="muted">名单只存在本机浏览器，不上传。重名、长名字会在预览下方提醒，编号自动连续。</p></section>
+
+<section class="card"><h2>2 · 证书内容</h2>
+<div class="grid">
+<label>证书类型<select id="preset"></select></label>
+<label>版式<select id="template"></select></label>
+<label>标题<input id="title" maxlength="30"></label>
+<label>颁发单位<input id="org" maxlength="40"></label>
+<label>落款/签署人<input id="signer" maxlength="40"></label>
+<label>日期<input id="date" type="date"></label>
+<label>编号前缀<input id="prefix" maxlength="20"></label>
+<label>起始编号<input id="start" type="number" min="0" step="1"></label>
+<label>编号位数<input id="pad" type="number" min="1" max="8" step="1"></label>
+<label>印章文字<input id="sealText" maxlength="20"></label>
+<label class="check"><input id="showSeal" type="checkbox"> 显示印章</label>
+<label class="check"><input id="showNumber" type="checkbox"> 显示编号</label>
+</div>
+<label class="block">正文（可用 {name} {course} {award} {date} {org} 占位）
+<textarea id="body" rows="3" maxlength="400"></textarea></label></section>
+
+<section class="card"><h2>3 · 批量导出</h2>
+<div class="row wrap"><button id="printBtn" class="primary">批量打印（A4 横版）</button>
+<button id="zipBtn">全部 PNG 打包 ZIP</button>
+<button id="csvBtn" class="ghost">导出发证名单 CSV</button>
+<button id="jsonBtn" class="ghost">导出备份 JSON</button>
+<label class="fileBtn">导入备份<input id="jsonFile" type="file" accept=".json" hidden></label></div>
+<p class="muted" id="exportHint"></p>
+<p class="muted">打印时在系统对话框选 A4、横向、无边距或最小边距。PNG 为 1754×1240。示例单位与姓名均为虚构。</p></section>
+</main><footer>CertForge · MIT 开源 · <a href="https://github.com/jk1186439-dotcom/certforge-studio">GitHub</a></footer>
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<script src="core.js"></script><script src="app.js"></script></body></html>
